@@ -193,6 +193,18 @@ section{padding-block:96px}
 .strip .shot{width:min(420px,78vw);aspect-ratio:3/2;flex:none;border-radius:2px}
 .strip .shot span{position:absolute;left:10px;top:8px;font-family:var(--f-mono);font-size:10px;color:#ffb36b;letter-spacing:.1em}
 
+/* Ứng dụng tự phát triển */
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.app{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 20px;align-items:start;padding:24px;border:1px solid var(--line);border-radius:6px;background:var(--bg-2);transition:border-color .3s,transform .3s}
+.app:hover{border-color:#55545C;transform:translateY(-3px)}
+.app img{width:88px;height:88px;border-radius:20px;grid-row:span 3}
+.app h3{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,2.6vw,34px);line-height:1.15;margin:2px 0 0;text-transform:uppercase}
+.app p{margin:0;color:var(--muted);font-size:15px}
+.app .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:6px}
+.app .row .mono{font-size:11px}
+.app .dl{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--f-body);padding:10px 18px;border-radius:999px;background:var(--rec);color:#fff;text-decoration:none;box-shadow:0 8px 24px var(--glow)}
+.app .dl:hover{filter:brightness(1.1)}
+
 /* Thiết bị */
 .kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
 .kit h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 10px}
@@ -242,6 +254,7 @@ footer{position:relative;margin-top:80px;padding-top:20px;border-top:1px solid v
   .stat:nth-child(3){padding-left:0}
   .stat:nth-child(n+3){border-top:1px solid var(--line)}
   .kit{grid-template-columns:1fr}
+  .apps{grid-template-columns:1fr}
   .c-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .band img{aspect-ratio:16/9}
 }
@@ -287,6 +300,9 @@ footer{position:relative;margin-top:80px;padding-top:20px;border-top:1px solid v
   .project{padding-block:28px;scroll-margin-top:120px}
   .shots{gap:6px}
   .strip .shot{width:72vw}
+  .app{grid-template-columns:64px minmax(0,1fr);padding:18px;gap:6px 14px}
+  .app img{width:64px;height:64px;border-radius:15px}
+  .app .row{grid-column:1/-1}
   .contact{padding-block:80px 32px}
   .c-item a,.c-item .val{font-size:17px}
   .lb-nav button,.lb button{padding:10px 18px}
@@ -304,7 +320,7 @@ footer{position:relative;margin-top:80px;padding-top:20px;border-top:1px solid v
   <div class="wrap">
     <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Mory's Media</a>
     <nav class="nav" aria-label="Mục lục">
-      <a href="#phim-cuoi">Phim</a><a href="#dich-vu">Dịch vụ</a><a href="#tac-pham">Tác phẩm</a><a href="#hau-truong">Hậu trường</a><a href="#thiet-bi">Thiết bị</a>
+      <a href="#phim-cuoi">Phim</a><a href="#dich-vu">Dịch vụ</a><a href="#tac-pham">Tác phẩm</a><a href="#hau-truong">Hậu trường</a><a href="#ung-dung">Ứng dụng</a><a href="#thiet-bi">Thiết bị</a>
     </nav>
     <a class="cta-sm" href="#lien-he">Đặt lịch</a>
   </div>
@@ -552,6 +568,38 @@ footer{position:relative;margin-top:80px;padding-top:20px;border-top:1px solid v
     </div>
   </section>
 
+  <section id="ung-dung" style="padding-top:56px;padding-bottom:24px">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="display">Ứng dụng</h2><p>Phần mềm mình tự phát triển cho dân làm ảnh, làm phim. Miễn phí, tải về dùng ngay trên Mac và Windows.</p></div>
+      <div class="apps rv">
+        <article class="app">
+          <img src="img/app-proxy-vip-pro.png" alt="Biểu tượng PROXY VIP PRO" width="88" height="88" loading="lazy">
+          <h3>PROXY VIP PRO</h3>
+          <p>Tạo Proxy H.265 10-bit để dựng 4K mượt trong DaVinci Resolve và Premiere Pro, xuất hàng loạt có LUT S-Log3.</p>
+          <div class="row"><a class="dl" href="https://github.com/Thainguyen-dr/proxy-vip-pro-releases/releases/latest" target="_blank" rel="noopener">Tải về ↓</a><span class="mono">macOS · Windows</span></div>
+        </article>
+        <article class="app">
+          <img src="img/app-download-driver-ai.png" alt="Biểu tượng Download Driver AI" width="88" height="88" loading="lazy">
+          <h3>Download Driver AI</h3>
+          <p>Tải nhanh cả thư mục Google Drive và album Google Photos về máy chỉ bằng đường link.</p>
+          <div class="row"><a class="dl" href="https://github.com/Thainguyen-dr/download-driver-ai-releases/releases/latest" target="_blank" rel="noopener">Tải về ↓</a><span class="mono">macOS · Windows</span></div>
+        </article>
+        <article class="app">
+          <img src="img/app-cardrevive.png" alt="Biểu tượng CardRevive" width="88" height="88" loading="lazy">
+          <h3>CardRevive</h3>
+          <p>Cứu ảnh và video trên thẻ nhớ máy ảnh bị lỗi, lỡ xoá hoặc lỡ format.</p>
+          <div class="row"><a class="dl" href="https://github.com/Thainguyen-dr/cardrevive-releases/releases/latest" target="_blank" rel="noopener">Tải về ↓</a><span class="mono">macOS · Windows</span></div>
+        </article>
+        <article class="app">
+          <img src="img/app-lumora.png" alt="Biểu tượng Lumora" width="88" height="88" loading="lazy">
+          <h3>Lumora</h3>
+          <p>Nén và chuyển đổi ảnh hàng loạt (JPEG, HEIC, AVIF, WebP…), bung PDF thành ảnh, tách ảnh và cắt lưới.</p>
+          <div class="row"><a class="dl" href="https://github.com/Thainguyen-dr/NenAnh/releases/latest" target="_blank" rel="noopener">Tải về ↓</a><span class="mono">macOS</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="thiet-bi" style="padding-top:56px">
     <div class="wrap">
       <div class="sec-head rv"><h2 class="display">Thiết bị</h2><p>Máy móc và phần mềm dùng hằng ngày, kèm vài công cụ tự viết để làm việc nhanh hơn.</p></div>
@@ -571,7 +619,7 @@ footer{position:relative;margin-top:80px;padding-top:20px;border-top:1px solid v
             <dt>Dựng phim</dt><dd>DaVinci Resolve Studio</dd>
             <dt>Chỉnh ảnh</dt><dd>Capture One, Photoshop</dd>
             <dt>Motion</dt><dd>After Effects</dd>
-            <dt>Tự phát triển</dt><dd>Download Driver AI, CardRevive</dd>
+            <dt>Tự phát triển</dt><dd><a href="#ung-dung">PROXY VIP PRO, Download Driver AI, CardRevive, Lumora</a></dd>
           </dl>
         </div>
       </div>
